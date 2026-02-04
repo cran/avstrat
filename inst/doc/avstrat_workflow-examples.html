@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>avstrat_workflow-examples</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">avstrat_workflow-examples</h1>
+
+
+
+<div id="workflow-examples-for-avstrat" class="section level1">
+<h1>Workflow examples for avstrat</h1>
+<p>This vignette walks through a typical workflow for using the avstrat
+package. As a starting point for a project workflow, I suggest you copy
+the contents of this markdown file as a new document in your own project
+folder. I like to setup projects with a similar structure to packages,
+with this markdown file as my primary code workflow, and a subfolder
+called ‘data’ where I store all data that I’ll be analyzing.</p>
+<div id="setup" class="section level2">
+<h2>Setup</h2>
+<p>To start, you’ll need to install any packages that you want to use.
+You only need to run this once, or again to get the latest package
+updates. For current usage, see the package ReadMe for installation.
+There are two options below which will only work once the package is
+public.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co">#install the stable CRAN release:</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="co">#install.packages(&quot;avstrat&quot;) # this will only work once it is on CRAN</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#install the development version from gitlab using the devtools package:</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_gitlab</span>(<span class="st">&quot;vsc/tephra/tools/avstrat&quot;</span>, </span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>                        <span class="at">host =</span> <span class="st">&quot;code.usgs.gov&quot;</span>, </span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>                        <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co"># Other packages you&#39;ll want intstalled if you don&#39;t have them already</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;readxl&quot;</span>)</span></code></pre></div>
+<p>You might need other packages. If using RStudio, it will usually
+alert you to any packages you don’t have installed at the top.</p>
+<p>Every time you load R you’ll want to load the avstrat package, for
+this vignette, I also suggest loading a few others.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt; Warning: package &#39;readxl&#39; was built under R version 4.4.3</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; Warning: package &#39;ggplot2&#39; was built under R version 4.4.3</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; Warning: package &#39;patchwork&#39; was built under R version 4.4.3</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="fu">library</span>(avstrat)</span></code></pre></div>
+<p>I also suggest overriding the default ‘ggplot2’ theme (because it’s
+ugly), and provide a theme that works well with this package’s figures,
+but you can use any theme you like.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_avstrat</span>())</span></code></pre></div>
+</div>
+<div id="data-import" class="section level2">
+<h2>Data import</h2>
+<p>The first step is to bring stratigraphy data into the coding
+environment. There is more than one way to prepare your data, and
+avstrat has functions for loading data from .xlsx files that follow one
+of two templates, described in the next sections. There is also an
+example loaded dataset, <code>example_data_strat</code> included with
+avstrat that you can view and use to create your own upload routine.</p>
+<div id="geodiva-forms" class="section level3">
+<h3>GeoDIVA forms</h3>
+<p>The Alaska Volcano Observatory has a mature database that includes
+stratigraphic layer data, “GeoDIVA”. This database has established data
+upload forms, which avstrat has functions for directly loading. These
+templates provide strict data validation fields that help ensure your
+data are comparable with plotting and database submission.</p>
+<p>To copy the example templates into your working directory:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">file.copy</span>(path_samples, <span class="st">&quot;example_samples_stations_upload_2024.xlsx&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">file.copy</span>(path_layers, <span class="st">&quot;example_layers_upload_2024.xlsx&quot;</span>)</span></code></pre></div>
+<p>I suggest putting these in a “data” folder in your project, similar
+to an R package structure. Now, you can read these files into the
+environment with <code>readxl::read_xlsx()</code>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>station_sample_upload <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_xlsx</span>(path_samples, <span class="at">sheet =</span> <span class="st">&quot;Data&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; New names:</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; • `SampleID` -&gt; `SampleID...3`</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; • `sample_parent_id` -&gt; `sample_parent_id...4`</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; • `SampType1` -&gt; `SampType1...21`</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; • `SampType2` -&gt; `SampType2...22`</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...35`</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...36`</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; • `SampleID` -&gt; `SampleID...37`</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; • `sample_parent_id` -&gt; `sample_parent_id...38`</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; • `SampType1` -&gt; `SampType1...39`</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; • `SampType2` -&gt; `SampType2...40`</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>layer_upload <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_xlsx</span>(path_layers, <span class="at">sheet =</span> <span class="st">&quot;Data&quot;</span>)</span></code></pre></div>
+<p>Now these files need to be combined into a uglier but ready for
+<code>avstrat</code> format.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>mydata <span class="ot">&lt;-</span> <span class="fu">load_geodiva_forms</span>(<span class="at">station_sample_upload =</span> station_sample_upload,</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>                             <span class="at">layer_upload =</span> layer_upload)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; Imported sections:</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; 17KWLCI025</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 21DVHD01</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 21DVML04</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; 21DVML05</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; 21DVML08</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; 21LSHD02</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; fake1</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; fake2</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; fake3</span></span></code></pre></div>
+<p>You can see you successfully loaded 9 example sections that come with
+the package.</p>
+</div>
+<div id="individual-upload" class="section level3">
+<h3>Individual upload</h3>
+<p>If you are not already uploading to GeoDIVA, you may prefer to us a
+more elegant upload. This is my preferred approach to preparing data for
+formal data releases. Each tab of a .xlsx spreadsheet contains a single
+data type, such as “stations” or “samples”. The tables are linked in a
+quasi database sytle, with a linking column such as “station_id”
+denoting the station (location information) a sample was collected at.
+This way, if you collect multiple samples at a single station, you only
+have to list the station metadata once. This is especially handy for
+stratigraphic “layers”, where you always have many layers for a single
+section and station.</p>
+<p>To copy an example of these options into your working directory:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">file.copy</span>(path_indiv, <span class="st">&quot;example_inputs.xlsx&quot;</span>)</span></code></pre></div>
+<p>There are several options in this example template:</p>
+<ol style="list-style-type: decimal">
+<li><p>stations: a table of stations and location metadata.</p></li>
+<li><p>sections: a table of all sections with section metadata, must
+include a link to station_id.</p></li>
+<li><p>stations_sections: since typically you only have a single section
+at each station, this tab gives you the option of merging these together
+into one table.</p></li>
+<li><p>layers: a table with stratigraphic layer metadata. Each layer
+must be linked to a section_id.</p></li>
+<li><p>layers_sample: this is a case where samples from a layer are
+noted in a nested list in the layer, with multiple samples separated
+with a pipe “|”. This follows the GeoDIVA upload format. I personally DO
+NOT like this approach.</p></li>
+<li><p>samples: samples and sample metadata. Should be linked to a
+station_id.</p></li>
+<li><p>samples_layer: this is my preferred approach to uploading
+samples, simply link the sample metadata to station_id and layer_id.
+]</p></li>
+</ol>
+<p>To read this example data into your environment and the
+<code>avstrat</code> format:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>stations_data <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_xlsx</span>(path_indiv, <span class="at">sheet =</span> <span class="st">&quot;stations&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>sections_data <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_xlsx</span>(path_indiv, <span class="at">sheet =</span> <span class="st">&quot;sections&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>layers_data <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_xlsx</span>(path_indiv, <span class="at">sheet =</span> <span class="st">&quot;layers&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>samples_data <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_xlsx</span>(path_indiv, <span class="at">sheet =</span> <span class="st">&quot;samples_layer&quot;</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>mydata <span class="ot">&lt;-</span> <span class="fu">load_stratdata_indiv</span>(</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="at">stations_upload =</span> stations_data,</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>  <span class="at">sections_upload =</span> sections_data,</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>  <span class="at">layers_upload =</span> layers_data,</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>  <span class="at">samples_upload =</span> samples_data</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>)</span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; Imported sections:</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; 17KWLCI025</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; 21DVHD01</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; 21DVML04</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; 21DVML05</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; 21DVML08</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; 21LSHD02</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; fake1</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; fake2</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; fake3</span></span></code></pre></div>
+<p>This is one example of how to use this upload, but you can mix it up.
+For example, if you include your sections with station metadata, simply
+upload “stations_sections” to both “stations_upload” and
+“sections_upload”.</p>
+</div>
+</div>
+<div id="basic-plotting" class="section level2">
+<h2>Basic plotting</h2>
+<p>You can make a simple grainsize-depth section with either increasing
+or decreasing grainsize on the x-axis. You can also make a simple column
+with no grainsize data.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>grainsize_increasing <span class="ot">&lt;-</span> <span class="fu">ggstrat</span>(<span class="at">df =</span> mydata, </span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>                                <span class="at">section_name =</span> <span class="st">&quot;21LSHD02&quot;</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>grainsize_decreasing <span class="ot">&lt;-</span> <span class="fu">ggstrat</span>(<span class="at">df =</span> mydata, </span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>                                <span class="at">section_name =</span> <span class="st">&quot;21LSHD02&quot;</span>, </span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>                                <span class="at">grainsize_direction =</span> <span class="st">&quot;decreasing&quot;</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>grainsize_column <span class="ot">&lt;-</span> <span class="fu">ggstrat_column</span>(<span class="at">df =</span> mydata, </span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>                                <span class="at">section_name =</span> <span class="st">&quot;21LSHD02&quot;</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co"># Combine all 3 plots using Patchwork</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>grainsize_increasing <span class="sc">+</span> grainsize_decreasing <span class="sc">+</span> grainsize_column</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA2AAAAJACAMAAADcl/UUAAABAlBMVEUAAAAAADoAAGYAOjoAOmYAOpAAZrY6AAA6ADo6AGY6OgA6Ojo6OmY6OpA6ZmY6ZpA6ZrY6kLY6kNtmAABmADpmAGZmOgBmOjpmOmZmOpBmZgBmZjpmZmZmZpBmkJBmkLZmkNtmtttmtv9/f3+LAACQOgCQOjqQOmaQZjqQZmaQZpCQkDqQkGaQkLaQtpCQtraQttuQ27aQ2/+TcNu2ZgC2Zjq2ZpC2kDq2kGa2kJC2tma2tpC2tra2ttu225C229u22/+2/7a2///bkDrbkGbbtmbbtpDbtrbb25Db27bb29vb2//b/7bb/9vb////tmb/25D/27b/29v//7b//9v///9Xx2r5AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAgAElEQVR4nO2dD3/b1nlGITuWYsduUsly1tVdWrVy0q5dU5lZ17VrE7Fpm2wV6ZD4/l9lAEFRFHkjXby6L3Au8JxfIkuUSOIePA/+EQSLUgjhRtH3BAgxZFQwIRxRwYRwRAUTwhEVTAhHVDAhHFHBhHBEBRPCERVMCEdUMCEcUcGEcEQFE8KR7gv216Oi+Ohq9e2kOC7LxUlxtvnl19UvX3x5c+OseHRZfV/z+JOr9V8c/GzncQaBvITJ3EvnBZusRn9Yf/t1sStsuvrlo8uQsKJ4clXfUHN263EGgbyEyd1L1wWrRn9cmTq4KJdfFLvClufVMuZd/Rc7wurvq0XRcf0Xx5XWJ1c3jzMM5CVM9l66Ltj82Xp5Uw398bN9Ycf1suYwJKzy9OhyflQpmh9V3zzbWm4NAHkJk72XXg5y1MNevvnkn+e7q/xqPf78L/U3IWH1vWpX1S/XC6KVvgEhL2Fy9tJHwaoFz+H63x1hq83nxz9bf7PewL7+g9rTbHuD+/pxhoK8hMnaSw8Fq8ZZjboMCSuX/3W02tKOEbZ5nIEgL2Hy9tJ9wapxrlfUAWEV715tSbpjlX/zOMNAXsJk7qXzgtXLkS83394WtlrerMSEhM22d1q3H2cQyEuY3L308DrYZjmyJ6z69odXy9+Hl0h/u3XYdftxBoG8hMndS+eH6Y+K65f+boQ1HF+/cLj/usb+C4fbjzME5CVM9l66LthayfcIK79+VhSPfxpx6sv24wwBeQmTvRed7CuEIyqYEI6oYEI4ooIJ4YgKJoQjKpgQjsQXbDacY79JkZcw8rIiumCLlxfzp0M6hzQR8hJGXhqiCzZ/cbV8M6iTcNIgL2HkpSG6YLPDspzU6/wiJY4j6wgfL4mQl4TYPLQv2Pp+P0/BkArWkMZLIhAFA3ox4V2wnVW+CrbGxUsi+tRL9mLCu2A7O60q2BoXL4noUy/Ziwnvgu0cdlXBrvHwkohe9YK9mHAv2M79+pxoMKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCRUMASpIIL0oLyZUMASoIIH0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCRUMASpIIL0oLyZUMASoIIH0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCRUMASpIIL0oLyZUMASoIIH0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJjoumBpMD47l0Re3JAXM8aBW4V1uBDICfiSur+C9T3yB6OCIYAHSQUzo4IhgAdJBTOjgiGAB0kFM6OCIYAHSQUzo4IhgAdJBTOjw/QIEnlxQ17MGAduFdbnUgEMakkN0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCRUMASpIIL0oLyZUMASoIIH0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwnHgk2K4tFlOSuKs9TCQAkw4OclET3pxXsx4Vew5ZuL6uvi5cX86WViYVkXzNFLIvrRy/diwq9gjaf5i6vGXEphWRfM0Usi+tHL92LCr2Czx0fFYTk7rNb99Tp/fY2dPieagaOXRPSjl+/FhOM+2HdX5fRsI2x9vz4nGoKfl0T0pBfvxYTvUcTpsTYRQzh5SUR/etleTDhuIlbLoumZDnLs4uglET1tIuK9mPA9TH9c6jD9Hn5eEtHfYXq2FxN6oRkBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCRUMASpIIL0oLyZUMASoIIH0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCRUMASpIIL0oLyZUMASoIIH0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mOi6YD1inORO6NPLPn3buKFvEwkwDtwq7Be9AYrNPl5e0IOOoMe8JEIFQ6CChVHB8hGGzpoKFkYFy0cYOmsqWBgVLB9h6KypYGFUsHyEobOmgoVRwfIRhs6aChZGBctHGDprKlgYFazt/bJ7xa8b+vQSg7yYMQ7cKqzDs01yAn5KUH8F63vkD0YFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmJosXmo1PlhFpX9tMj7yYMQ7cKqzDhUBOwJfUWoOZUcEQwIOkgplRwRDAg6SCmVHBEMCDpIKZUcEQwIOkgplRwRDAg6SCmVHBEMCDpIKZUcEQwIOkgplRwRDAg6SCmVHBEMCDpIKZUcEQwIOkgplRwRDAg6SCmVHBEMCDpIKZyeJserdzljG4eUmEvJgxDvzuXy9OL8tyVhRn11/dhdmG0TXdezEhLwmxGbn7bouTR5fl4uXF/Oll8/Xmfn1eLbV3vL0konO9mXgx4VGw5adfVUuk+Yur5ZuL5muZeFlkm+i+8ffihryYsTmJ2EScHZbl5Kz5enO/DvcTgaT10h3ecyBXLxGoYF2Sa5BUMDN+BdtZ5T9A2LAKls5Ld3RRsBy9ROBXsPBOa4fTCCStl+7oomA5eomg68P0HU4jkLReuqOLguXoJQKdyYEAHiSdyWFGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmZGBUMAD5IKZkYFQwAPkgpmRgVDAA+SCmYmVcH+/uvXr19/8hcXYTkXzNNLd6SfA8PwEkGSgr37bHOp+w+/TC8s24I5e+mOxHNgMF4iSFGwxUnxg99+W/PHHxePLr/vPmZhuRbM20t3pJ0Dw/ESQYqCLb/d+uHbq+TCci2Yt5fuSDsHhuMlAh3kQAAPkg5ymElVsOUvq53W1z+5c3FkFZZzwTy9dEf6OTAMLxEkKtjyfLXLevcGtVVYxgVz9dIdyefAQLxEkKhgi5ef1zut/3vv/TqcRgKuXroj+RwYiJcIUq3Btj40LbmwjAvm6qU70q/BhuElglT7YLPiB9oHC+DppTvSz4FheIlA+2CuDGRfQ/tgZrQP5spA9jW0D2Ym1Rrs0/uWRQ8QlnHBXL10R/o12DC8RJCqYJ8d6HWwAK5euiN9wYbhJYJUm4gn2gcL4eqlO9JvIg7DSwSpjiJ+9632wUJ4eumO9HNgGF4iSHaq1H9elosf3bfGH1/BPL10h8OpUoPwEkGqgk2qtf3i5NBFWM4F8/TSHennwDC8RJDsMH39yvz86b3b1GmwTXQPdOzFDXkxYxO0V7DTy83XDoTZJroHOvaSCHlJiE3Q/pkc7/32T3949aSbw675FKxbL4noQG+WXkyk2gebH1VlPbj3DM6xFaxbL4noQm+OXkyke0fz3//0PxH363Oi+6FDL4noRm9+XkwkuejNr24uv/XuVx1cxCSTgnXuJRHeenP1YiJJwc6L4vnr3/7pj68/LoonKtg1nXtJhHvBMvViIs0m4jcfrw+ZPL/nUpKjKljnXhLhrzdPLyaS7YN9W21T33vmy9gKVnbrJRGd6M3Qi4kcLtuWaqLBoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiItmpUq/qo64dvUMVlID76NRLIjo5VSpDLybSXbbt8QcffPBcBbtNt14S0cnJvhl6MZH07SoR9+tzonugWy+J6OztKveD8mIih0tnp5roHsjyEtFdrMFy9GIiybmIH3/wwZE2Effo3Esi3M9FzNSLiSQFO7l+9+b9O61wbDa+h2y9JLUwIC8mbI6+527fhm/eut8v0HhFy8dLJivyO8g9LxF0fU2Ovsd7N+kv7uLpJeOCDSQvESQp2PKLZ6tN6qP7V/l9j/duEkfW2Uu2BRtMXiJIswZbXWGhKA5+uv55tWiarLaxZ0Vxlo2w1JH19ZJtwQaTlwhSbSL+y/ayaHFSmWqOxC5eXmxf/Q4uLP0moqeXfAs2lLxEkOwgx/LmIibLT7+qlkiNp/mLq8bc+phK3+O9G4fIOnrJuGADyUsEqQo2u3UZrnqVP3t8VByWs8Nq3X+zzocLSx9ZTy85F2wYeYkg3YVHf7N1IcnVNvV3V+X0LC9hySPr6iXjgg0kLxH4HKa//mZ6vFnlZyHM+zB9Wi8ZF2wgeYkg1SbiF/VS5+uPtvzVy6LpWV47rekj6+kl44INJC8RpFqDvSoeN+eXPd8smiZFcVzmddg1/RrM00vGBRtIXiJIVbDI08vgwtIXzNNLzgUbRl4i6PqSAX2P9256i+zYChYLPC8RJCvYu1/+5J/3X80fLswhso5esi7YIPISQbLXwaqV/Vcnx5kLc3gdzNFLzgUbRl4iSPY62A+/Ob2c3v+Ban2P924cXgdz9JJxwQaSlwjSvQ7W/Je3MI/Xwfy8ZFywgeQlgmRrsA//ePq789yXSA5rMEcvGRdsIHmJINl1EVfnlp2F/jYjYekj6+kl44INJC8RpDub/g+vfxPxcTR9j/duPM6m9/OSc8GGkZcI0hRs+bePP/jg+ef3rfDxwlJH1tdLvgUbSl4iSFKwxavmVfn37r2aJFxY4sg6e8m2YIPJSwRJCjZ57/P6n29eHWYuLHFknb1kW7DB5CWCJNdFfLl+f8H2edBZCkt8XURnL7kWbDh5iSBJwXbf1pOtsMQFc/aSbcEGk5cIVLBtVLAuGE5eIkhz6ez6IncVz3K/zl3qS2f7esm2YIPJSwRdX5u+7/HeTX/Xpu9/artjOHmJQO8H20bvB4MBz0sEKtg2KhgMeF4iUMG2UcFgwPMSgQq2jQoGA56XCFSwbVQwGPC8RKCCbaOCwYDnJQIVbBsVDAY8LxGoYNuoYDDgeYlABdtGBYMBz0sEKtg2KhgMeF4iUMG2UcFgwPMSQdcFg2Mc1oPpe9ytkZdYjAPnCzNOYT906CUN8hKLceBWYfRVc0/ISxhtImKFKUjyQkCbiAg69GJCXswYB24V9nMDeXXFhMlLd/RXsL5H/mBUMATwIKlgZvLcRDQ+O5dEXtyQFzPGgVuF9blUAINaUoP0oryYUMEQoIIE0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQofpESTykoi+bdzQt4kEGAduFdbnUgEMakkN0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/Ki4k8D9N3eLy0G/r0sk/fNm7o20QCjAO3Csvuvdvd4OUFPegIdMmAtvfLblHSDX162advGzf0bSIBxoFbhfW5XQsGta8B0ovyYkIFQ4AKEkgvyosJFQwBKkggvSgvJlQwBKgggfSivJhQwRCgggTSi/JiQgVDgAoSSC/KiwkVDAEqSCC9KC8mVDAEqCCB9KK8mFDBEKCCBNKL8mJCBUOAChJIL8qLCY+CLc+L4rAsZ0Vxdv01rTBQAtrg7iURXevNxYsJj4JNDytnZ4uXF/Onl83XxMIyLZi7l0R0rTcXLya8NhGnx/MXV8s3F83XxMIyLViNq5dE9KE3By8mnAq2OL2cVWv9yVnztdycF93nRAPw9ZKIHvRm4cWET8GqFX25I2x9vz4nun+cvSSie715eDHhUrD5+9VKXpuIe3h7SUTnejPxYsKjYM1eqg5y7OLuJRFd683FiwmPgk3qjedjHabfxd1LIrrWm4sXE3qhGQEqSCC9KC8mVDAEqCCB9KK8mBjRRW/2MQ7Cgb5N3KZvGzf0bSIBxoFbhb0FQQrS0AaUCFReTKhgCFSwMKi8mFDBEKhgYVB5MTHmgoECmcQLZzjJYOXFggqGQAULw8qLBRUMgQoWhpUXCyoYAhUsDCsvFlQwBCpYGFZeLKhgCFSwMKy8WBh1wTiRVMHCwPJiQAVDkMILZjAJgeXFgAqGQAULA8uLARUMgQoWBpYXAyoYAhUsDCwvBlQwBCpYGFheDIy7YJhQqmBhaHlpjwqGIIEXylCSQstLe1QwBCpYGFpe2qOCIVDBwtDy0h4VDIEKFoaWl/aoYAhUsDC0vLRHBUOggoWh5aU9Iy8YJZYqWBhcXlqjgiF4uBfIQBKDy0trVDAEKlgYXF5ao4IhUMHC4PLSGhUMgQoWBpeX1qhgCFSwMLi8tGbsBYMEUwULw8tLW1Qw40jSooKF4eWlLSqYcSRpebAXxjCSw8tLW1Qw40jSooKF4eWlLSqYcSRpUcHC8PLSFhXMOJK0qGBheHlpy+gLxoimChYGmJeWqGCIaKpgYYB5aYkKhojmQ70gBuEAMC8tUcEQ2VTBwgDz0hIVDJFNFSwMMC8tUcEQ2VTBwgDz0hIVDJFNFSwMMC8tUcEQ4VTBwhDz0g4VDBFOFSwMMS/tUMEQ4XygF8IQXCDmpR0qGCKdKlgYYl7aoYIh0qmChSHmpR0qGCKdKlgYYl7aoYIh4qmChUHmpRUqGCKeKlgYZF5aoYIh4qmChUHmpRUqGCKeD/MCGIATyLy0QgVD5FMFC4PMSytUMEQ+VbAwyLy0QgV7SwioChaGmZc2qGBvCQFVwcIw89IGFewtIaAqWBhmXtqggr0lBPRBXvqffDeYeWmDCvaWkFAVLAwzL21Qwd4SEqqChWHmpQ0q2FtCQlWwMMy8tMGjYMvzojgsy0lRPLosZ0VxhhfWTUS9vOResPzy0gKPgk0PK2dnyzcX1feLlxfzp5d0Yd1E1MtL7gXLLy8t8NpEnB43nuYvrhpzaGHdRdTDS+4Fq8krLy1wKtji9HL2+Kha8c/qdX+9zi8a+h5vmM4i6uFlCP3KLC8t8ClYtaIvy++uyunZRtj6fn2PN0xXGXXxMoCC5ZaXFrgUbP7+eiVfrfizWOV3lFEfL/kXLLu8tMCjYM3WdL0smp5lstPaSUidvGRfsAzzEo9HwSb1xvNx/c9xmclh105C6uQl+4JlmJd49ELzir5DOuqC3QE1L/GoYCv6DqkKFoaal3hUsBV9h/QBXvqedFeoeYlHBVvRd0pVsDDUvMSjgjX0HFMVLAw2L9GoYA0qGBJsXqJRwRpUMCTYvESjgjWoYEiweYlGBWtQwZBg8xKNCtaQbcEG3S9uXqJRwRpUMCTYvESjgq3pN6gqWBhuXmJRwdaoYES4eYlFBVujghHh5iUWFWyNCkaEm5dYVLA1mRZs2P0C5yUWFWyNCkaEm5dYVLBreo2qChYGnJdIVLBrVDAg4LxEooJdo4IBAeclEhXsGhUMCDgvkahg16hgQMB5iUQFuybLgg28X+S8RKKCbegzrCpYGHJe4lDBNqhgPMh5iUMF26CC8SDnJQ4VbIMKxoOclzhUsA0qGA9yXuJQwTaoYDzIeYlDBduQYcGG3i90XuJQwW7oMa4qWBh0XqJQwW5QwXCg8xKFCnaDCoYDnZcoVLAbVDAc6LxEoYLdoILhQOclChXshuwKNvh+sfMShQq2RX+BVcHCsPMSgwq2hQpGg52XGFSwLVQwGuy8xKCCbaGC0WDnJQYVbAsVjAY7LzGoYFuoYDTYeYlBBdumt8SavAy/X/S8RKCCbaOCwYDnJQIVbBsVDAY8LxF0XbD8MY5cXuSlzcCTGbTcwrqTC6whcryMBRXMGdYQOV7GggrmDGuIHC9jQQVzhjVEjpexIJ1COKKCCeGICiaEI0kLNn10mfLhRE9oPqYjXcEWJ8XxrRtmh9VNZ1s3TOuX627Nu4hb7v2T6kmKW7fs3RC4pbntyVX7YbZl53mMU2vwEnenvZm0Px/FQ0hVsGnx6L9vz5flm4vp4fzFVrZeXkzOZodbfxJxy/1/sjj96rT9And5XqVq5t8ww/OEBmTwEnWnvZm0Px/Fg0hTsMVJNVNmt2fM4vRycrzYikr1/fTWDTG3RPzJJLDA36PK+Pz9i1uPsv7iS+B5didlj8CALF4i77Q9k0LzUTyIdGuwJ1/vrME+/erlxfbCsVpaVhsk27M34paYO+33ZLIb0OpOZbk9MeWkXrMclu7sPU9gUgJ12nkUk5eYO+3OpP35KB5Eun2w+dHtbflyVjz5v5fbS+rZk3+e396+j7gl5k677Ad0Z0US3M1xILjzt7tOi1qPmrzE3Gl3Ju3PR/EQkh5FnGzvqe+Ed3/PwrbzFMUXu1tgXe1yRbA/KXtTm4Q9vYE5sDuT1kx0FDEZfq+D1Uvv7Rm1v2dh2nmK2IcJHS3bnZoe2ZuU/andZ2/Q91vY0xvat+NoGSipDnKEu3JrEfk9G2632d0f2d9j2b9lf3L8D14kJGZq9wYdsHD/rlz4mbZmUlebziMi5RpstfHzMMKZ2D+kcU8ofTa6vIiY2vCO2z2HeqwkmI/imoQF291i2TsyfhJxeGo3bPt7LBG7U82COJfFcMzU7g06YOH+ngbmQGBL877tb9GGdAWb7GQ+sBFT7Wzcd2B8b39kfy9hlPsNe4PetxCzK7c7B0JbmohDQYMhVcEWJ7ubFeFNudndCchr7wlFrLrZ3a8Z7M1H8SASFSzQm8BGTMQazLSdM3xiBh2z47m3BtuZSfcs/0RrHI8i7m7ExIQkau8poqfD495BR6gLzIHbM0lHEZOT6fvBRrmkHeWgcyfHgmkNJrIhv4JpH0xkRH4FEyIjVDAhHFHBhHBEBRPCERVMCEdUMCEc6bVg81dFcfDhzrmly/Pd11P3bxk48jIc+izYrPjhVTk/2j0Lf/RBkpcB0WPBFid6Y0QIeRkSPRZstrm+0eLk8bNHl/WG0XsXq+Xy4uS9z4qDs3L5WVF8tLplflSfhHpWvntTFLsbTwNDXoZEjwWbbi4Ptjg5uKi+HF7VC+8mSAcX9ffVn1T/rTeFZkX9iydfvhv4El5ehkTPBVueV7vzF+uNor//8lmVlSZITaCmxeOfXa33NVbXUF8t3acHg35Pu7wMif43ESfrIC1eHXzyzcntIC1WW0dNkCb12eTT5v1Kg37XrbwMif4PclwHaVbF42ZTqPm3LL/5rDhcfTdbvQtwNoJP/pCXIdHvYfqPrpa/LzZBOqw/2+P2ptDBxfzouLlltXiu9zUGf3RaXgZEry80v/u42qx5/vlVs8z+otrs+ezgYjtI9dGyD1ffzVabQE+u3tUbR1/2OdEdIC/DQadKCeGICiaEIyqYEI6oYEI4ooIJ4YgKJoQjKpgQjqhgQjiiggnhiAomhCMqmBCOqGBCOKKCCeGICiaEIyqYEI6oYEI4ooIJ4YgKJoQjKpgQjqhgQjiiggnhiAomhCMqmBCOqGBCOJKiYEWYBI9sel7MMkNewozKS5KCvQ3RgbCfB+EESV6CjMqLCuaHvIQZlRcVzA95CTMqLyqYH/ISZlReVDA/5CXMqLyoYH7IS5hReVHB/JCXMKPy0nPB5k8v927Yvm15Xvxg909unreFsJ3H7QR5+Z7pG5MXYMF2fvz+cbZcIuUepJ0f5SVwA8+Lf8EWp/9eHFyUk7Ny/uIfz1+tPla4/jDh6p+Di3oQ86Oi/pzhWVE0v/tzddvql83f/EfzY/0hxdVDvH9RzlafEV7eK2z1gGVzX+CSWl5G4aWDgp08uZo9upwdl7Pj+VFlZnJcj7ke/uzJP55eLl5e1MNZnF6W08P1wJpfXm2WSM1dpsfltFJb/bN+3juFrR9wfV9gkORlDF66KNhZuXxzsfjR1RerBVA9kEpSM/nrQVS31d7Ka0ObsTXfX9/lxdUXvz6sHuv6ee8W1jzgzdPhgiQvI/DSQcHqCZ+cLd/87kdXqzV89X816Gr05VrYZLVurtb8BxfXwl6s1+o3/mrnp1+d/vnpV6fX475nlb95wNXT8YIkL2Pw0k3B6qXI9PVxGVoi1Uus9Vg2q+bwEqmc/NtHyze/Ptw8793CmgfkLqnlZQxeuthEPFxtH9f7m80CaLNNPX/652Yc1e/qP9kIa355ubNNXe2GNlvV1897p7D1A4L3NeRlBF66WIP9eHWEZ/lps7ovd48KTYvivVdn6xX/8nz7qNC1sPVdVseEHm2Gfc8SaQI/WiYvY/DS0T5YxfyjBE91+3nvFtY78hJmVF46K9j04OKOh7A97xCCJC/D9qJzEf2QlzCj8qKC+SEvYUblRQXzQ17CjMpLkoKN6SpBLZCXMKPygrEuxBBRwYRwRAUTwhEVTAhHVDAhHFHBhHBEBRPCkZxfB6MjL2FG5SVJwX4RYqDCWiAvYUblRQXzQ17CjMqLCuaHvIQZlRcVzA95CTMqLyqYH0dHOxIAAAGvSURBVPISZlReVDA/5CXMqLyoYH7IS5hReVHB/JCXMKPy4l+wvatfBS+HtTwvjje/7vxCYj7IS5hReaEU7OZGuLAWyEuYUXlxL9jqOo7NxRzXH0wzf/qv9efPzOuPpll/FM36qpKrH+DCWiAvYUblpZs12OS4/mSY9QfTzI+aixMfnZXrj6Jp/mr9A1xYC+QlzKi8dFKwWkX9iTPNB9PMn966MvHi9Pbn0sCFtUBewozKSzcFOymKapW+/mCaW8LWFwTf+lwauLAWyEuYUXnppmDNRzStP5hmS9jNR9HMN59LAxfWAnkJMyovne2D1R+91HwwzZawefNRNOXmWFD1A1xYC+QlzKi8+Bdseb46KnRwcf3BNNur/PVH0TRamx/gwlogL2FG5aXLMzmuP5hmLMhLmFF5UcH8kJcwo/KicxH9kJcwo/KigvkhL2FG5UUF80NewozKiy7b5oe8hBmVl4EOSwgGKpgQjqhgQjiiggnhiAomhCMqmBCOqGBCOKKCCeGICiaEIyqYEI6oYEI4ooIJ4YgKJoQjKpgQjqhgQjiiggnhiAomhCMqmBCO/D8yuuBgZ2z7HAAAAABJRU5ErkJggg==" /><!-- --></p>
+<p>The <code>ggstrat()</code> function also let’s you choose different
+labels for the x-axis with <code>grainsize_labs</code>, zoom in on part
+of the section manually with <code>ylim</code>, use a different color
+palette for the layers with <code>layer_fill_color</code>, map the layer
+color to a different categorical value (although you’ll need to supply a
+new fill palette) with <code>layer_fill</code>, as well as other
+options. Below you can see the utility of the <code>ylim</code> option
+for seeing an area of small layers.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>sample_label <span class="ot">&lt;-</span> <span class="fu">ggstrat_label</span>(<span class="at">df =</span> mydata, </span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>                                <span class="at">section_name =</span> <span class="st">&quot;21LSHD02&quot;</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>grainsize_increasing <span class="sc">+</span> sample_label</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, :</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; font family not found in Windows font database</span></span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="interactive-app" class="section level2">
+<h2>Interactive app</h2>
+<p>For most projects, you might want to explore your sections spatially
+a map. <code>avstrat</code> has a interactive Shiny app that let’s you
+do this. The map is generated with the <code>leaflet</code> package, and
+when you click on a station, it will display the strat section on the
+right. Be sure to close the app popup window before coming back to this
+notebook!</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">run_ggstrat_app</span>(<span class="at">df =</span> mydata)</span></code></pre></div>
+<p>The app defaults to a combined ggstrat() + ggstrat_label() plot
+showing SampleID, but you can supply any plot function, including a
+custom function of your own design! Here is an example.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>mystratplot <span class="ot">&lt;-</span> <span class="cf">function</span>(df, </span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                        section_name) {</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="fu">ggstrat</span>(<span class="at">df =</span> df, <span class="at">section_name =</span> {{ section_name }}) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">unit</span>(<span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>), <span class="st">&quot;cm&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="fu">ggstrat_label</span>(<span class="at">df =</span> df, <span class="at">section_name =</span> {{ section_name }}, </span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>                               <span class="at">label =</span> <span class="st">&quot;SampleID&quot;</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">unit</span>(<span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">1.5</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>), <span class="st">&quot;cm&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  <span class="fu">ggstrat_label</span>(<span class="at">df =</span> df, <span class="at">section_name =</span> {{ section_name }}, </span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>                                <span class="at">label =</span> <span class="st">&quot;volcano_name&quot;</span>) <span class="sc">+</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">unit</span>(<span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>), <span class="st">&quot;cm&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>    <span class="fu">plot_layout</span>(<span class="at">guides=</span><span class="st">&#39;collect&#39;</span>) <span class="sc">&amp;</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">&#39;bottom&#39;</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>}</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="fu">run_ggstrat_app</span>(<span class="at">df =</span> mydata, <span class="at">plot =</span> mystratplot)</span></code></pre></div>
+</div>
+<div id="saving-plots" class="section level2">
+<h2>Saving plots</h2>
+<p>Individual plots can be saved with <code>ggsave()</code>, which
+allows you to define the plot size, the filetype (e.g., png of pdf), and
+resolution.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="at">plot =</span> grainsize_increasing, </span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>       <span class="at">filename =</span> <span class="st">&quot;mytestsection.png&quot;</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>       <span class="at">width =</span> <span class="dv">3</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>       <span class="at">height =</span> <span class="dv">6</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>       <span class="at">units =</span> <span class="st">&quot;in&quot;</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>       <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div>
+<p>More likely, once you have a plot you’re happy with, you’ll want to
+save all your plots at once, and there is a handy helper function for
+that. It will save these by default in a folder StratSectionsPlotted.
+Note, you will need to go to the Console and select “Y” after you run
+this function, to make sure you don’t accidentally run it for some
+dataset of thousands of sections.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">ggstrat_bulk_save</span>(<span class="at">df =</span> mydata,</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>                  <span class="at">plotfunction =</span> ggstrat_samples,</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>                  <span class="at">outdir =</span> <span class="st">&quot;StratSectionsPLotted&quot;</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>                  <span class="at">file_type =</span> <span class="st">&quot;png&quot;</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>                  <span class="at">width =</span> <span class="dv">6</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>                  <span class="at">height =</span> <span class="dv">6</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>                  <span class="at">units =</span> <span class="st">&quot;in&quot;</span>)</span></code></pre></div>
+</div>
+<div id="conclusions" class="section level2">
+<h2>Conclusions</h2>
+<p>Hopefully this provides a basic workflow that will help you with your
+own project! The plotting functions internally run some data processing
+functions, specifically <code>add_depths()</code> which standardizes the
+depth data for plotting, and <code>add_layer_width()</code> which takes
+grainsize observations and prepares them for making the polygons of
+<code>ggstrat()</code>. You can use these to make your own custom plots.
+If your plots seem widely useful, please pass them on so we can
+incorporate them into this package!</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
